@@ -1,47 +1,16 @@
-# 🌐 Personal Portfolio Website
+# HackWithAS · Ayush Sharma
 
-A modern and responsive personal portfolio website built to showcase my skills, projects, certifications, and journey as a **Cybersecurity Enthusiast** and **Web Developer**.
+Personal portfolio for Ayush Sharma. The website is built with semantic HTML, CSS and vanilla JavaScript, with no package installation or build step.
 
-## 🚀 Features
+- **Live site:** [hackwithas.in](https://hackwithas.in/)
+- **Content and metadata:** `index.html`
+- **Design and responsive styles:** `style.css`
+- **Theme preference, project filters, and WhatsApp drafts:** `script.js`
 
-* Responsive design for all devices
-* Smooth animations and transitions
-* Project showcase with live demo/repo links
-* Skills, certifications, and education sections
-* Contact section with social links
-* Downloadable resume integration
+To preview locally from this directory:
 
-## 🛠️ Tech Stack
+```sh
+python3 -m http.server 8000
+```
 
-* HTML
-* CSS
-* JavaScript
-* React / Next.js *(if applicable)*
-* Tailwind CSS *(if applicable)*
-
-## 📌 Live Demo
-
-[Visit Portfolio Website](https://portfolio-hackwithas.vercel.app/)
-
-## 📂 Repository
-
-This repository contains the source code for my personal portfolio website.
-
-## 🎯 Purpose
-
-To create a professional online presence for showcasing:
-
-* Technical Skills
-* Development Projects
-* Cybersecurity Learning Journey
-* Certifications & Achievements
-
-## 📬 Contact
-
-* **Email:** [ayushssharmaa@gmail.com](mailto:ayushssharmaa@gmail.com)
-* **LinkedIn:** https://www.linkedin.com/in/hackwithas/
-* **GitHub:** https://github.com/Hackwithas
-
----
-
-⭐ If you like this project, consider giving it a star!
+Then open http://localhost:8000/. Projects, contact links, and navigation remain accessible without JavaScript. The contact form opens a draft in WhatsApp; the website does not send or store the message.
