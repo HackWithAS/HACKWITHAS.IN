@@ -1,586 +1,123 @@
-<!DOCTYPE html>
-<html lang="en" class="light-theme">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HackWithAS | Ayush Sharma — Cybersecurity, Web Development, AI/ML & IIoT</title>
-<meta name="description" content="HackWithAS is Ayush Sharma's personal technology portfolio, showcasing cybersecurity, web development, AI/ML and Industrial IoT projects. B.Tech CSE student at Invertis University, Bareilly.">
-<meta name="keywords" content="HackWithAS, Ayush Sharma, Ayush Sharma HackWithAS, Invertis University, cybersecurity, web development, AI/ML, IIoT">
-<meta name="author" content="Ayush Sharma">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.hackwithas.in/">
-<link rel="icon" href="logo12.png" type="image/png">
-
-<!-- Open Graph -->
-<meta property="og:site_name" content="HackWithAS">
-<meta property="og:title" content="HackWithAS | Ayush Sharma — Cybersecurity, Web Development, AI/ML & IIoT">
-<meta property="og:description" content="HackWithAS is Ayush Sharma's personal technology portfolio, showcasing cybersecurity, web development, AI/ML and Industrial IoT projects. B.Tech CSE student at Invertis University, Bareilly.">
-<meta property="og:url" content="https://www.hackwithas.in/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://www.hackwithas.in/logo15.png">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HackWithAS | Ayush Sharma — Cybersecurity, Web Development, AI/ML & IIoT">
-<meta name="twitter:description" content="HackWithAS is Ayush Sharma's personal technology portfolio, showcasing cybersecurity, web development, AI/ML and Industrial IoT projects.">
-<meta name="twitter:image" content="https://www.hackwithas.in/logo15.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-
-<!-- Structured data: Person -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Ayush Sharma",
-  "alternateName": "HackWithAS",
-  "url": "https://www.hackwithas.in/",
-  "image": "https://www.hackwithas.in/logo15.png",
-  "description": "HackWithAS is the personal technology portfolio of Ayush Sharma, a B.Tech Computer Science & Engineering student at Invertis University, Bareilly, focused on cybersecurity, web development, AI/ML and Industrial IoT.",
-  "sameAs": [
-    "https://www.linkedin.com/in/hackwithas/",
-    "https://github.com/HackWithAS/"
-  ],
-  "knowsAbout": [
-    "Cybersecurity",
-    "Ethical Hacking",
-    "Web Development",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Industrial IoT",
-    "Cloud Computing"
-  ],
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Invertis University",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bareilly",
-      "addressRegion": "Uttar Pradesh",
-      "addressCountry": "IN"
-    }
-  },
-  "parent": {
-    "@type": "Person",
-    "name": "Pradeep Sharma",
-    "jobTitle": "Founder",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "PS Construction Gurugram"
-    }
-  }
-}
-</script>
-
-<!-- Structured data: WebSite -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "HackWithAS",
-  "alternateName": "Hack With AS",
-  "url": "https://www.hackwithas.in/",
-  "description": "HackWithAS is the personal technology portfolio of Ayush Sharma, showcasing cybersecurity, web development, AI/ML and Industrial IoT projects.",
-  "author": {
-    "@type": "Person",
-    "name": "Ayush Sharma"
-  }
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayush Sharma — Developer Portfolio | HackWithAS</title>
+  <meta name="description" content="Ayush Sharma (HackWithAS), a B.Tech CSE student at Invertis University. Explore practical projects in web development, AI, and industrial IoT, plus cybersecurity training.">
+  <meta name="author" content="Ayush Sharma">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://www.hackwithas.in/">
+  <link rel="icon" href="logo12.png" type="image/png">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="HackWithAS">
+  <meta property="og:title" content="Ayush Sharma — Developer Portfolio | HackWithAS">
+  <meta property="og:description" content="Ayush Sharma (HackWithAS), a B.Tech CSE student at Invertis University. Explore practical projects in web development, AI, and industrial IoT, plus cybersecurity training.">
+  <meta property="og:url" content="https://www.hackwithas.in/">
+  <meta property="og:image" content="https://www.hackwithas.in/logo15.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ayush Sharma — Developer Portfolio | HackWithAS">
+  <meta name="twitter:description" content="Ayush Sharma (HackWithAS), a B.Tech CSE student at Invertis University. Explore practical projects in web development, AI, and industrial IoT, plus cybersecurity training.">
+  <meta name="twitter:image" content="https://www.hackwithas.in/logo15.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://www.hackwithas.in/", "mainEntity": {"@type": "Person", "name": "Ayush Sharma", "alternateName": "HackWithAS", "image": "https://www.hackwithas.in/myphoto.jpeg", "description": "Ayush Sharma (HackWithAS), a B.Tech CSE student at Invertis University. Explore practical projects in web development, AI, and industrial IoT, plus cybersecurity training.", "sameAs": ["https://github.com/HackWithAS", "https://www.linkedin.com/in/hackwithas/"]}}</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-<!-- ══════════ LANDING SPLASH ══════════ -->
-<div id="splash">
-  <div class="splash-scan" aria-hidden="true"></div>
-
-  <div class="splash-meta-fixed" aria-label="Live stats">
-    <div class="splash-meta-item"><i class="fas fa-clock" aria-hidden="true"></i> <span id="splashClock">--:--:--</span></div>
-    <div class="splash-meta-item"><i class="fas fa-users" aria-hidden="true"></i> <span id="visitCount">&hellip;</span> visits</div>
-  </div>
-
-  <div class="splash-contact-fixed" aria-label="Quick contact">
-    <a href="https://wa.me/919627898972" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-    <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-    <a href="mailto:ayushssharmaa@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-  </div>
-
-  <div class="splash-inner">
-    <img src="logo15.png" alt="HackWithAS logo — Ayush Sharma" class="splash-logo" onerror="this.style.display='none'">
-    <p class="splash-title">Welcome to <span>HackWithAS</span></p>
-    <p class="splash-tag">Cybersecurity &middot; Web Development &middot; AI/ML &middot; IIoT</p>
-
-    <button id="enterBtn" class="btn-primary splash-btn">Get Started With Me</button>
-  </div>
-</div>
-
-<!-- ══════════ HOME ══════════ -->
-<div id="home">
-
-  <a class="skip-link" href="#content">Skip to content</a>
-
-  <button id="btt" aria-label="Back to top">
-    <i class="fas fa-arrow-up" aria-hidden="true"></i>
-  </button>
-
-  <!-- Top bar -->
-  <header id="topbar">
-    <a href="#" class="brand" id="brandHome" aria-label="HackWithAS home">
-      <img src="logo12.png" alt="HackWithAS logo — Ayush Sharma" class="brand-icon" onerror="this.style.display='none'">
-      <span class="brand-text">HackWithAS</span>
-    </a>
-
-    <div class="topbar-actions">
-      <div class="topbar-social" aria-label="Quick contact links">
-        <a href="https://wa.me/919627898972" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-        <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="https://t.me/hackwithas" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a>
-        <a href="mailto:ayushssharmaa@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#about" aria-label="HackWithAS home"><span aria-hidden="true">/</span> HackWithAS</a>
+      <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <div class="header-actions">
+        <button type="button" class="theme" id="theme" aria-label="Dark theme" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+        <a class="header-resume" href="https://drive.google.com/file/d/1ZN07Br1Z-2BtZUU2TFno4h2-OjCc0JJ_/view?usp=drive_link" target="_blank" rel="noopener">Résumé ↗</a>
       </div>
-      <button id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-moon" aria-hidden="true"></i>
-      </button>
-      <a href="https://drive.google.com/file/d/1ZN07Br1Z-2BtZUU2TFno4h2-OjCc0JJ_/view?usp=drive_link" target="_blank" rel="noopener" class="nav-cta">Resume</a>
-      <button class="hbg" id="hbg" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
-
-  <!-- Filter / section tabs -->
-  <nav id="filterbar" aria-label="Section filter">
-    <div class="filterbar-scroll">
-      <a class="ftab active" href="#about" data-section="about">About</a>
-      <a class="ftab" href="#academics" data-section="academics">Academics</a>
-      <a class="ftab" href="#skills" data-section="skills">Skills</a>
-      <a class="ftab" href="#projects" data-section="projects">Projects</a>
-      <a class="ftab" href="#experience" data-section="experience">Experience</a>
-      <a class="ftab" href="#certifications" data-section="certifications">Certifications</a>
-      <a class="ftab" href="#contact" data-section="contact">Contact</a>
-    </div>
-  </nav>
-
-  <!-- Mobile menu (mirrors filter tabs + resume) -->
-  <div class="mob-nav" id="mob">
-    <div class="mob-inner">
-      <button class="mob-ftab" data-section="about">About</button>
-      <button class="mob-ftab" data-section="academics">Academics</button>
-      <button class="mob-ftab" data-section="skills">Skills</button>
-      <button class="mob-ftab" data-section="projects">Projects</button>
-      <button class="mob-ftab" data-section="experience">Experience</button>
-      <button class="mob-ftab" data-section="certifications">Certifications</button>
-      <button class="mob-ftab" data-section="contact">Contact</button>
-      <a href="https://drive.google.com/file/d/1ZN07Br1Z-2BtZUU2TFno4h2-OjCc0JJ_/view?usp=drive_link" target="_blank" rel="noopener" class="mob-resume">Resume →</a>
-      <div class="mob-socials">
-        <a href="https://wa.me/919627898972" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-        <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="https://t.me/hackwithas" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a>
-        <a href="mailto:ayushssharmaa@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-      </div>
-    </div>
-  </div>
-
   <main id="content">
+    <section class="hero wrap" id="about" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="live-dot"></span> Open to internships</p>
+        <h1 id="hero-title">Ayush<br>Sharma<span>.</span></h1>
+        <p class="hero-role">CSE student &amp; web developer</p>
+        <p class="lede">I build web apps and experiment with AI and connected hardware. I’m studying computer science at Invertis University and learning how to build more secure software.</p>
+        <div class="button-row"><a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://drive.google.com/file/d/1ZN07Br1Z-2BtZUU2TFno4h2-OjCc0JJ_/view?usp=drive_link" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="profile">
+        <div class="photo-bg"><span class="photo-index" aria-hidden="true">AS / 01</span><img src="myphoto.jpeg" width="374" height="407" alt="Portrait of Ayush Sharma" fetchpriority="high"></div>
+        <figcaption><span>Invertis University · Bareilly</span><span>B.Tech CSE · 2024–28</span></figcaption>
+      </figure>
+    </section>
+    <div class="strip"><div class="wrap"><span>01 / Web development</span><span>02 / Cybersecurity</span><span>03 / AI &amp; ML</span><span>04 / Industrial IoT</span></div></div>
 
-    <!-- ═══ ABOUT ═══ -->
-    <section class="tab-section active" id="about" data-section="about">
-      <div class="si">
-        <div class="about-hero-wrap">
-          <div class="about-hero-text">
-            <p class="eyebrow">HackWithAS</p>
-            <h1 class="hero-name">Ayush Sharma</h1>
-            <p class="hero-role">Cybersecurity &middot; Web Development &middot; AI/ML &middot; IIoT</p>
-            <p class="hero-desc">HackWithAS is the personal technology portfolio of Ayush Sharma, a B.Tech Computer Science &amp; Engineering student at Invertis University, Bareilly, focused on cybersecurity, web development, AI/ML and Industrial IoT.</p>
-
-            <div class="hero-actions">
-              <button class="btn-primary" data-goto="projects">View Projects</button>
-              <a href="https://drive.google.com/file/d/1ZN07Br1Z-2BtZUU2TFno4h2-OjCc0JJ_/view?usp=drive_link" target="_blank" rel="noopener" class="btn-outline"><i class="fas fa-arrow-down" aria-hidden="true"></i> Download Resume</a>
-              <button class="btn-outline" data-goto="contact"><i class="fas fa-paper-plane" aria-hidden="true"></i> Contact</button>
-            </div>
-
-            <div class="hero-links">
-              <a href="https://github.com/HackWithAS" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-              <span class="dot" aria-hidden="true">&middot;</span>
-              <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-              <span class="dot" aria-hidden="true">&middot;</span>
-              <a href="mailto:ayushssharmaa@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-            </div>
-          </div>
-
-          <div class="about-hero-photo">
-            <div class="hero-photo-box">
-              <img src="myphoto.jpeg" alt="Ayush Sharma — HackWithAS" class="hero-photo-img" onerror="this.parentElement.classList.add('img-fallback')">
-              <div class="hero-photo-fallback" aria-hidden="true"><i class="fas fa-user-astronaut"></i></div>
-            </div>
-            <div class="hero-photo-tag"><i class="fas fa-code" aria-hidden="true"></i> B.Tech CSE &middot; 2024&ndash;2028</div>
-          </div>
-        </div>
-
-        <div class="about-block">
-          <h2 class="sub-title">Profile</h2>
-          <p class="body-text">I am a Computer Science &amp; Engineering student at Invertis University, Bareilly, interested in cybersecurity, web development, AI/ML and Industrial IoT. I enjoy building practical projects, exploring emerging technologies and developing solutions that combine software, security and intelligent systems.</p>
-        </div>
-
-        <div class="about-block">
-          <h2 class="sub-title">Areas of Interest</h2>
-          <ul class="tag-list">
-            <li>Cybersecurity</li><li>Ethical Hacking</li><li>Web Development</li>
-            <li>Artificial Intelligence</li><li>Machine Learning</li><li>Cloud</li><li>Industrial IoT</li>
-          </ul>
-        </div>
-
-        <div class="quick-grid">
-          <div class="stat"><span class="sn">8</span><span class="sl">Projects</span></div>
-          <div class="stat"><span class="sn">7</span><span class="sl">Certifications</span></div>
-          <div class="stat"><span class="sn">7.8</span><span class="sl">CGPA</span></div>
-          <div class="stat"><span class="sn" id="ageStat">&ndash;</span><span class="sl">Years Old</span></div>
-          <div class="stat"><span class="sn">2028</span><span class="sl">Graduating</span></div>
-        </div>
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <header class="section-head"><div><p class="kicker">01 / Project index</p><h2 id="projects-title">Selected work.</h2></div><a href="https://github.com/HackWithAS" class="text-link" target="_blank" rel="noopener">See all on GitHub ↗</a></header>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button type="button" data-filter="iot" aria-pressed="false">Industrial IoT</button><button type="button" data-filter="software" aria-pressed="false">Python</button>
+      </div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <div class="project-grid">
+        <article class="project" data-category="web"><div class="project-art construction"><span>FIG. / 01</span><svg viewBox="0 0 250 120" fill="none" aria-hidden="true"><path d="M18 105 80 79V39l57-26 61 25v48l33 12M80 39l57 24 61-25M137 63v48M80 79l57 32 61-25M18 105l118-53 95 46M101 48v38m17-30v39m38-42v49m20-59v50" stroke="currentColor" stroke-width="1.4"/><path d="M32 24h32m-16-16v32m150 62h25m-12-12v24" stroke="currentColor" opacity=".45"/></svg></div><div class="project-body"><p class="mono">Family business · Web</p><h3>PS Construction</h3><p>Built a public site for my family’s construction business in Gurugram, alongside a worker portal for attendance and payroll.</p><p class="stack">HTML · CSS · JavaScript</p><a class="text-link" href="https://psconstructiongurugram.vercel.app/" target="_blank" rel="noopener" aria-label="Live website: PS Construction">Live website ↗</a></div></article>
+        <article class="project" data-category="ai"><div class="project-art assistant"><span>FIG. / 02</span><svg viewBox="0 0 250 120" fill="none" aria-hidden="true"><rect x="41" y="16" width="168" height="82" rx="12" stroke="currentColor" stroke-width="1.5"/><path d="M82 16v82m-26-62h12m-12 12h12m-12 12h12m31 18h92m-83-37h67m-67 11h53" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M102 30v8m-4-4h8m118 50v20m-10-10h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="project-body"><p class="mono">Personal project · AI</p><h3>31AI</h3><p>Built a web-based assistant with saved chats, offline replies for familiar topics, and optional web lookup.</p><p class="stack">JavaScript · Firebase</p><a class="text-link" href="https://31ai.vercel.app/" target="_blank" rel="noopener" aria-label="Try 31AI: 31AI">Try 31AI ↗</a></div></article>
+        <article class="project" data-category="iot"><div class="project-art hardware"><span>FIG. / 03</span><svg viewBox="0 0 250 120" fill="none" aria-hidden="true"><path d="M29 89h30l14-30 19 31 18-43 25 42h87M35 105h181M135 105V27h51l12 14h-42l12-14m-9 26-10 13m29-13v13m18-13 11 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="73" cy="59" r="4" fill="currentColor"/></svg></div><div class="project-body"><p class="mono">Team project · Industrial IoT</p><h3>Smart Street Light</h3><p>Designed a prototype that adjusts street lighting in response to ambient light and motion.</p><p class="stack">Arduino · Sensors · C++</p></div></article>
+        <article class="project" data-category="iot"><div class="project-body"><p class="mono">Industrial IoT</p><h3>RPM Monitoring System</h3><p>Tracked rotational speed with a sensor and Arduino for machinery monitoring.</p><p class="stack">Arduino · RPM sensor</p><a class="text-link" href="https://github.com/HackWithAS/RPM-IIOT-4" target="_blank" rel="noopener" aria-label="Source code: RPM Monitoring System">Source code ↗</a></div></article>
+        <article class="project" data-category="iot"><div class="project-body"><p class="mono">Industrial IoT</p><h3>CCFRA Automation System</h3><p>An automation and monitoring project for industrial process control.</p><p class="stack">Automation · Sensors</p><a class="text-link" href="https://github.com/HackWithAS/CCFRA-IIOT-3" target="_blank" rel="noopener" aria-label="Source code: CCFRA Automation System">Source code ↗</a></div></article>
+        <article class="project" data-category="software"><div class="project-body"><p class="mono">Python</p><h3>Employee Payroll Management System</h3><p>A command-line project for employee records, deductions and payslips.</p><p class="stack">Python · File I/O</p><a class="text-link" href="https://github.com/HackWithAS/EPMS-PYTHON" target="_blank" rel="noopener" aria-label="Source code: Employee Payroll Management System">Source code ↗</a></div></article>
+        <article class="project" data-category="ai"><div class="project-body"><p class="mono">AI / ML</p><h3>AI Research Travel Agent</h3><p>A travel research project that collects information for itinerary planning.</p><p class="stack">Python · APIs</p><a class="text-link" href="https://github.com/HackWithAS/AI-Research-Travel-Agent" target="_blank" rel="noopener" aria-label="Source code: AI Research Travel Agent">Source code ↗</a></div></article>
+        <article class="project" data-category="web"><div class="project-body"><p class="mono">Web</p><h3>Restaurant Website</h3><p>A responsive restaurant site with a menu and reservation interface.</p><p class="stack">HTML · CSS · JavaScript</p></div></article>
+        <article class="project" data-category="web"><div class="project-body"><p class="mono">Web</p><h3>HackWithAS Portfolio</h3><p>My portfolio, built as a static site with semantic HTML and no framework.</p><p class="stack">HTML · CSS · JavaScript</p><a class="text-link" href="https://github.com/HackWithAS/HACKWITHAS.IN" target="_blank" rel="noopener" aria-label="Source code: HackWithAS Portfolio">Source code ↗</a></div></article>
       </div>
     </section>
 
-    <!-- ═══ ACADEMICS ═══ -->
-    <section class="tab-section" id="academics" data-section="academics">
-      <div class="si">
-        <p class="eyebrow">Academics</p>
-        <h2 class="sec-title">Academic Record</h2>
-        <p class="sec-subtitle">Ayush Sharma is pursuing a B.Tech in Computer Science &amp; Engineering (2024&ndash;2028) at Invertis University, Bareilly, with a current CGPA of 7.8.</p>
-
-        <div class="academics-grid">
-          <div class="acad-card">
-            <div class="acad-top">
-              <h3>B.Tech &mdash; Computer Science &amp; Engineering</h3>
-              <span class="acad-year">2024&ndash;2028</span>
-            </div>
-            <p class="acad-org">Invertis University, Bareilly</p>
-            <div class="acad-score"><span class="acad-score-num">7.8</span><span class="acad-score-label">CGPA</span></div>
-          </div>
-
-          <div class="acad-card">
-            <div class="acad-top">
-              <h3>Class XII</h3>
-            </div>
-            <p class="acad-org">Senior Secondary</p>
-            <div class="acad-score"><span class="acad-score-num">69.6%</span></div>
-          </div>
-
-          <div class="acad-card">
-            <div class="acad-top">
-              <h3>Class X</h3>
-            </div>
-            <p class="acad-org">Secondary</p>
-            <div class="acad-score"><span class="acad-score-num">79.8%</span></div>
-          </div>
+    <div class="band">
+      <section class="wrap section" id="experience" aria-labelledby="experience-title">
+        <header class="section-head"><div><p class="kicker">02 / Experience &amp; education</p><h2 id="experience-title">Learning by building.</h2></div></header>
+        <div class="story-grid">
+          <ol class="timeline">
+            <li><p class="mono">Apr–Jun 2026 · 8 weeks</p><h3>Ethical Hacking Virtual Internship</h3><p>Practiced cybersecurity fundamentals and web security in a training environment.</p></li>
+            <li><p class="mono">2026 · 10 weeks</p><h3>AI/ML Virtual Internship</h3><p>Worked through TensorFlow, image classification and object detection exercises with EduSkills and AICTE.</p></li>
+            <li><p class="mono">College projects</p><h3>Team Lead · Industrial IoT</h3><p>Coordinated a 13-member project team on automation and monitoring builds.</p></li>
+          </ol>
+          <div class="education" id="academics"><p class="mono">2024–2028</p><h3>B.Tech, Computer Science &amp; Engineering</h3><p>Invertis University, Bareilly</p><dl><div><dt>CGPA</dt><dd>7.8</dd></div><div><dt>Class XII</dt><dd>69.6%</dd></div><div><dt>Class X</dt><dd>79.8%</dd></div></dl></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ═══ SKILLS ═══ -->
-    <section class="tab-section" id="skills" data-section="skills">
-      <div class="si">
-        <p class="eyebrow">Skills</p>
-        <h2 class="sec-title">Technical Skills</h2>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3><i class="fas fa-code" aria-hidden="true"></i> Programming</h3>
-            <ul class="tag-list"><li>C</li><li>Python</li><li>JavaScript</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-laptop-code" aria-hidden="true"></i> Web Development</h3>
-            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Development</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Cybersecurity</h3>
-            <ul class="tag-list"><li>Cybersecurity</li><li>Ethical Hacking</li><li>Networking</li><li>Web Security</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-brain" aria-hidden="true"></i> AI / ML</h3>
-            <ul class="tag-list"><li>Artificial Intelligence</li><li>Machine Learning</li><li>AI/ML Fundamentals</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-microchip" aria-hidden="true"></i> IIoT / IoT</h3>
-            <ul class="tag-list"><li>Industrial IoT</li><li>IoT</li><li>Automation</li><li>Sensors</li><li>Embedded Systems</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3><i class="fas fa-tools" aria-hidden="true"></i> Tools</h3>
-            <ul class="tag-list"><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
-          </div>
-        </div>
-
-        <div class="about-block" style="margin-top:40px;">
-          <h2 class="sub-title">Currently Learning</h2>
-          <div class="learning-grid">
-            <div class="learn-item"><h4>Cybersecurity</h4><p>Ethical Hacking &middot; Web Security &middot; Networking</p></div>
-            <div class="learn-item"><h4>Development</h4><p>Web Development &middot; JavaScript</p></div>
-            <div class="learn-item"><h4>AI/ML</h4><p>Artificial Intelligence &middot; Machine Learning &middot; TensorFlow &middot; Generative AI</p></div>
-            <div class="learn-item"><h4>IIoT</h4><p>Industrial IoT &middot; Automation</p></div>
-            <div class="learn-item"><h4>Cloud</h4><p>Cloud Technologies</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ PROJECTS ═══ -->
-    <section class="tab-section" id="projects" data-section="projects">
-      <div class="si">
-        <p class="eyebrow">Projects</p>
-        <h2 class="sec-title">Selected Projects</h2>
-
-        <div class="proj-tabs" role="tablist" aria-label="Filter projects by category">
-          <button class="ptab active" data-filter="all">All</button>
-          <button class="ptab" data-filter="web">Web</button>
-          <button class="ptab" data-filter="iot">IoT</button>
-          <button class="ptab" data-filter="ai">AI / ML</button>
-        </div>
-
-        <article class="proj-featured" data-cat="web">
-          <div class="pf-body">
-            <span class="pc-cat-tag">Web &middot; Featured</span>
-            <h3>PS Construction Gurugram Website</h3>
-            <p>A professional website developed for PS Construction Gurugram to present the organization, its services and relevant information through a responsive web interface.</p>
-            <p class="pf-note">PS Construction Gurugram is founded by Pradeep Sharma, Ayush Sharma's father.</p>
-            <ul class="pc-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Dev</li></ul>
-            <div class="pc-links">
-              <a href="https://psconstructiongurugram.vercel.app" target="_blank" rel="noopener" class="pc-btn">Live Site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="pf-visual" aria-hidden="true"><i class="fas fa-building"></i></div>
-        </article>
-
-        <div class="proj-grid">
-          <article class="proj-card" data-cat="iot">
-            <span class="pc-cat-tag iot">IIoT &middot; Team Lead</span>
-            <h3 class="pc-title">Smart Street Light</h3>
-            <p class="pc-desc">Smart street lighting system designed to automate lighting based on environmental and motion-related conditions, improving efficiency and reducing unnecessary energy consumption.</p>
-            <ul class="pc-tech"><li>IoT</li><li>Arduino</li><li>LDR Sensor</li><li>C++</li></ul>
-            <div class="pc-links"><span class="pc-link-na"><i class="fas fa-microchip" aria-hidden="true"></i> Hardware project</span></div>
-          </article>
-
-          <article class="proj-card" data-cat="iot">
-            <span class="pc-cat-tag iot">IIoT &middot; Team Lead</span>
-            <h3 class="pc-title">RPM Monitoring System</h3>
-            <p class="pc-desc">Real-time industrial machinery monitoring, logging rotational speed to support proactive maintenance and prevent equipment failure.</p>
-            <ul class="pc-tech"><li>IIoT</li><li>RPM Sensor</li><li>Arduino</li><li>Real-time</li></ul>
-            <div class="pc-links"><a href="https://github.com/HackWithAS/RPM-IIOT-4" target="_blank" rel="noopener" class="pc-btn">GitHub <i class="fab fa-github" aria-hidden="true"></i></a></div>
-          </article>
-
-          <article class="proj-card" data-cat="iot">
-            <span class="pc-cat-tag iot">IIoT &middot; Team Lead</span>
-            <h3 class="pc-title">CCFRA Automation System</h3>
-            <p class="pc-desc">Automation and control system for industrial process monitoring, with real-time feedback for manufacturing environments.</p>
-            <ul class="pc-tech"><li>IIoT</li><li>Automation</li><li>Process Control</li></ul>
-            <div class="pc-links"><a href="https://github.com/HackWithAS/CCFRA-IIOT-3" target="_blank" rel="noopener" class="pc-btn">GitHub <i class="fab fa-github" aria-hidden="true"></i></a></div>
-          </article>
-
-          <article class="proj-card" data-cat="ai">
-            <span class="pc-cat-tag">Python</span>
-            <h3 class="pc-title">Employee Payroll Management System</h3>
-            <p class="pc-desc">CLI tool for managing employee records, salary calculations, deductions, and payslip generation with file-based persistence.</p>
-            <ul class="pc-tech"><li>Python</li><li>File I/O</li><li>OOP</li><li>CLI</li></ul>
-            <div class="pc-links"><a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="pc-btn">GitHub <i class="fab fa-github" aria-hidden="true"></i></a></div>
-          </article>
-
-          <article class="proj-card" data-cat="ai">
-            <span class="pc-cat-tag ai">AI / ML</span>
-            <h3 class="pc-title">AI Research Travel Agent</h3>
-            <p class="pc-desc">Travel research agent that aggregates data, suggests itineraries, and delivers recommendations using ML models and web scraping.</p>
-            <ul class="pc-tech"><li>Python</li><li>AI/ML</li><li>APIs</li><li>Web Scraping</li></ul>
-            <div class="pc-links"><a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="pc-btn">GitHub <i class="fab fa-github" aria-hidden="true"></i></a></div>
-          </article>
-
-          <article class="proj-card" data-cat="web">
-            <span class="pc-cat-tag">Web</span>
-            <h3 class="pc-title">Restaurant Website</h3>
-            <p class="pc-desc">Responsive restaurant website with an interactive menu and reservation flow, optimized for performance and visibility.</p>
-            <ul class="pc-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
-            <div class="pc-links"><a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="pc-btn">GitHub <i class="fab fa-github" aria-hidden="true"></i></a></div>
-          </article>
-
-          <article class="proj-card" data-cat="web">
-            <span class="pc-cat-tag">Web</span>
-            <h3 class="pc-title">Personal Portfolio Website</h3>
-            <p class="pc-desc">This portfolio &mdash; showcasing projects, skills, academics and certifications under the HackWithAS brand, deployed on Vercel.</p>
-            <ul class="pc-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
-            <div class="pc-links"><a href="https://portfolio-hackwithas.vercel.app/" target="_blank" rel="noopener" class="pc-btn">Live Demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-          </article>
-        </div>
-
-        <div class="proj-more">
-          <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="btn-outline"><i class="fab fa-github" aria-hidden="true"></i> View all on GitHub</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ EXPERIENCE (Leadership + Internships + Achievements) ═══ -->
-    <section class="tab-section" id="experience" data-section="experience">
-      <div class="si">
-        <p class="eyebrow">Experience</p>
-        <h2 class="sec-title">Leadership &amp; Internships</h2>
-
-        <div class="exp-card">
-          <div class="exp-top">
-            <h3>Team Lead &mdash; IIoT Projects</h3>
-            <span class="exp-tag">13-Member Team</span>
-          </div>
-          <p>Ayush Sharma led a 13-member team during the development and execution of Industrial IoT, automation and monitoring projects, coordinating project activities and contributing to technical implementation.</p>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-top">
-            <h3>Ethical Hacking Virtual Internship</h3>
-            <span class="exp-tag">8 Weeks &middot; Apr&ndash;Jun 2026</span>
-          </div>
-          <p>Virtual internship focused on ethical hacking fundamentals and hands-on cybersecurity practice.</p>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-top">
-            <h3>AI/ML Virtual Internship</h3>
-            <span class="exp-tag">10 Weeks</span>
-          </div>
-          <p>Virtual internship covering AI/ML fundamentals, including TensorFlow, neural networks, object detection and image-related AI/ML work.</p>
-        </div>
-
-        <div class="about-block" style="margin-top:32px;">
-          <h2 class="sub-title">Achievements &amp; Leadership</h2>
-          <ul class="bullet-list">
-            <li>Led a 13-member IIoT project team</li>
-            <li>Developed practical IoT / IIoT projects</li>
-            <li>Built a personal technology portfolio under the HackWithAS brand</li>
-            <li>Participated in technical internships and learning programs</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CERTIFICATIONS ═══ -->
-    <section class="tab-section" id="certifications" data-section="certifications">
-      <div class="si">
-        <p class="eyebrow">Certifications</p>
-        <h2 class="sec-title">Certifications &amp; Learning</h2>
-
-        <ul class="cert-list">
-          <li class="cert-item">
-            <div class="cert-main"><h3>TCS iON Certificate</h3><p>Tata Consultancy Services</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_tcs-ion-activity-7346773345272557568-IcWF" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>AI-ML Virtual Internship</h3><p>EduSkills &times; AICTE</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_eduskill-activity-7439356208144338944-CAf5" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>Emerging Technologies: AI &amp; Cloud</h3><p>IBM SkillsBuild &times; Edunet &times; AICTE</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_certificate-activity-7374697703471095808-hGG6" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>Ethical Hacking Certificate</h3><p>Cybersecurity Training</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_ethical-hacking-activity-7448295280371765249-2gjU" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>Website Development Course</h3><p>Infosys Springboard</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_infosys-website-development-tutorial-certificate-activity-7342015099424976896-rasC" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>Technology Job Simulation</h3><p>Forage &times; Deloitte Australia</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_forage-certificate-activity-7343181118554202113-kInt" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-          <li class="cert-item">
-            <div class="cert-main"><h3>Introduction to Generative AI</h3><p>Google Cloud Skills Boost</p></div>
-            <a href="https://www.linkedin.com/posts/hackwithas_introduction-to-generate-ai-activity-7343306915319287808-o2i4" target="_blank" rel="noopener" class="cert-link">Credential <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </li>
-        </ul>
-
-        <div class="about-block" style="margin-top:40px;">
-          <h2 class="sub-title">GitHub Activity</h2>
-          <div class="gh-container">
-            <div class="gh-chart"><img src="https://ghchart.rshah.org/34d399/HackWithAS" alt="GitHub contribution chart for HackWithAS" loading="lazy" onerror="this.style.display='none'"></div>
-            <div class="gh-cards">
-              <div class="gh-card"><img src="https://github-readme-stats.vercel.app/api?username=HackWithAS&show_icons=true&theme=dark&bg_color=00000000&title_color=34d399&text_color=96969e&icon_color=34d399&hide_border=true" alt="GitHub stats for HackWithAS" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
-              <div class="gh-card"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=HackWithAS&layout=compact&theme=dark&bg_color=00000000&title_color=34d399&text_color=96969e&hide_border=true" alt="Top languages for HackWithAS" loading="lazy" onerror="this.parentElement.style.display='none'"></div>
-            </div>
-            <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="btn-outline"><i class="fab fa-github" aria-hidden="true"></i> View full GitHub profile</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ CONTACT ═══ -->
-    <section class="tab-section" id="contact" data-section="contact">
-      <div class="si">
-        <p class="eyebrow">Contact</p>
-        <h2 class="sec-title">Let's connect</h2>
-        <p class="sec-subtitle">I'm open to internships, collaborations and interesting projects.</p>
-
-        <div class="contact-grid">
-          <div class="contact-items">
-            <a href="mailto:ayushssharmaa@gmail.com" class="citem">
-              <div class="ci-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
-              <div><div class="ci-label">Email</div><div class="ci-value">ayushssharmaa@gmail.com</div></div>
-            </a>
-            <a href="tel:+919627898972" class="citem">
-              <div class="ci-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
-              <div><div class="ci-label">Phone</div><div class="ci-value">+91 9627898972</div></div>
-            </a>
-            <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener" class="citem">
-              <div class="ci-icon"><i class="fab fa-linkedin" aria-hidden="true"></i></div>
-              <div><div class="ci-label">LinkedIn</div><div class="ci-value">linkedin.com/in/hackwithas</div></div>
-            </a>
-            <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" class="citem">
-              <div class="ci-icon"><i class="fab fa-github" aria-hidden="true"></i></div>
-              <div><div class="ci-label">GitHub</div><div class="ci-value">github.com/HackWithAS</div></div>
-            </a>
-            <a href="https://t.me/hackwithas" target="_blank" rel="noopener" class="citem">
-              <div class="ci-icon"><i class="fab fa-telegram" aria-hidden="true"></i></div>
-              <div><div class="ci-label">Telegram</div><div class="ci-value">@hackwithas</div></div>
-            </a>
-          </div>
-
-          <div class="contact-right">
-            <form class="form-card" onsubmit="return false;">
-              <h3 class="form-header">Send a message</h3>
-              <div class="fg"><label for="nm">Name</label><input type="text" id="nm" placeholder="Your name" autocomplete="name"></div>
-              <div class="fg"><label for="em">Email</label><input type="email" id="em" placeholder="you@email.com" autocomplete="email"></div>
-              <div class="fg"><label for="ms">Message</label><textarea id="ms" placeholder="What's on your mind?"></textarea></div>
-              <button type="button" class="btn-send" onclick="sendMsg()">Send via WhatsApp</button>
-              <p class="form-success" id="fs" role="status">Redirecting to WhatsApp&hellip;</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="ft-inner">
-      <div class="ft-top">
-        <div class="ft-brand">
-          <span class="ft-name">HackWithAS</span>
-          <span class="ft-tagline">Cybersecurity &middot; Development &middot; AI/ML &middot; IIoT</span>
-        </div>
-        <div class="ft-socials">
-          <a href="https://github.com/HackWithAS" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-          <a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-          <a href="https://t.me/hackwithas" target="_blank" rel="noopener" aria-label="Telegram"><i class="fab fa-telegram" aria-hidden="true"></i></a>
-          <a href="mailto:ayushssharmaa@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-          <a href="tel:+919627898972" aria-label="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
-          <a href="https://www.instagram.com/ayushpandiit/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-        </div>
-      </div>
-      <div class="ft-divider"></div>
-      <div class="ft-bottom"><p>&copy; 2026 Ayush Sharma. All Rights Reserved.</p></div>
+      </section>
     </div>
-  </footer>
 
-</div><!-- /#home -->
+    <section class="wrap section" id="skills" aria-labelledby="skills-title">
+      <header class="section-head"><div><p class="kicker">03 / Toolkit</p><h2 id="skills-title">What I work with.</h2></div></header>
+      <div class="skill-grid">
+        <article><h3>Web &amp; programming</h3><p>HTML, CSS, JavaScript, Python, C</p></article>
+        <article><h3>Security fundamentals</h3><p>Networking, web security, ethical hacking labs</p></article>
+        <article><h3>AI &amp; hardware</h3><p>TensorFlow basics, Arduino, sensors, automation</p></article>
+        <article><h3>Tools &amp; learning</h3><p>Git, GitHub, VS Code · Learning SQL and Excel</p></article>
+      </div>
+      <div class="credentials" id="certifications"><h3>Certifications &amp; training</h3><ul>
+          <li><div><h3>TCS iON Certificate</h3><p>Tata Consultancy Services</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_tcs-ion-activity-7346773345272557568-IcWF" target="_blank" rel="noopener" aria-label="View TCS iON Certificate credential">View ↗</a></li>
+          <li><div><h3>AI-ML Virtual Internship</h3><p>EduSkills &times; AICTE</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_eduskill-activity-7439356208144338944-CAf5" target="_blank" rel="noopener" aria-label="View AI-ML Virtual Internship credential">View ↗</a></li>
+          <li><div><h3>Emerging Technologies: AI &amp; Cloud</h3><p>IBM SkillsBuild &times; Edunet &times; AICTE</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_certificate-activity-7374697703471095808-hGG6" target="_blank" rel="noopener" aria-label="View Emerging Technologies: AI &amp; Cloud credential">View ↗</a></li>
+          <li><div><h3>Ethical Hacking Certificate</h3><p>Cybersecurity Training</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_ethical-hacking-activity-7448295280371765249-2gjU" target="_blank" rel="noopener" aria-label="View Ethical Hacking Certificate credential">View ↗</a></li>
+          <li><div><h3>Website Development Course</h3><p>Infosys Springboard</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_infosys-website-development-tutorial-certificate-activity-7342015099424976896-rasC" target="_blank" rel="noopener" aria-label="View Website Development Course credential">View ↗</a></li>
+          <li><div><h3>Technology Job Simulation</h3><p>Forage &times; Deloitte Australia</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_forage-certificate-activity-7343181118554202113-kInt" target="_blank" rel="noopener" aria-label="View Technology Job Simulation credential">View ↗</a></li>
+          <li><div><h3>Introduction to Generative AI</h3><p>Google Cloud Skills Boost</p></div><a class="text-link" href="https://www.linkedin.com/posts/hackwithas_introduction-to-generate-ai-activity-7343306915319287808-o2i4" target="_blank" rel="noopener" aria-label="View Introduction to Generative AI credential">View ↗</a></li>
+      </ul></div>
+    </section>
 
-<script src="script.js"></script>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div><p class="kicker">04 / Contact</p><h2 id="contact-title">Let’s connect.</h2><p>I’m open to internships and collaborations. Send me a note about what you’re working on.</p>
+          <div class="contact-links"><a href="mailto:ayushssharmaa@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/hackwithas/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/HackWithAS" target="_blank" rel="noopener">GitHub ↗</a><a href="https://wa.me/919627898972" target="_blank" rel="noopener" id="whatsapp">WhatsApp ↗</a><a href="tel:+919627898972">Call ↗</a><a href="https://t.me/hackwithas" target="_blank" rel="noopener">Telegram ↗</a></div>
+        </div>
+        <form id="contact-form" hidden>
+          <h3>Start a WhatsApp message</h3>
+          <p>Review your draft in WhatsApp before sending.</p>
+          <div class="fields"><label>Name<input name="name" type="text" autocomplete="name" required maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
+          <label>Message<textarea name="message" rows="3" required maxlength="1500"></textarea></label>
+          <button class="button primary" type="submit">Open WhatsApp <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="#about" class="brand"><span aria-hidden="true">/</span> HackWithAS</a><span>Ayush Sharma · Portfolio</span><a href="#about">Back to top ↑</a></footer>
 </body>
 </html>
