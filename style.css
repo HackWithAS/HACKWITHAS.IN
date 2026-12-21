@@ -159,3 +159,49 @@ form .primary:hover { background:#ffd2bc; color:#271b15; border-color:#ffd2bc; }
   .skill-grid,.fields { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Phone layout: keep the introduction, portrait and actions in one compact view. */
+@media (max-width:620px) {
+  .hero {
+    grid-template-columns:minmax(0,1fr) clamp(5.1rem,28vw,10rem);
+    grid-template-areas:
+      "availability portrait"
+      "name portrait"
+      "role portrait"
+      "intro intro"
+      "actions actions";
+    column-gap:clamp(.85rem,4vw,1.6rem);
+    row-gap:0;
+    align-items:start;
+    padding-block:1.9rem 1.55rem;
+  }
+  .hero-copy { display:contents; }
+  .hero .kicker { grid-area:availability; margin:0 0 .58rem; font-size:.65rem; letter-spacing:.055em; }
+  .hero h1 { grid-area:name; margin:0 0 .72rem -.045em; font-size:clamp(2.85rem,13vw,5.2rem); line-height:.92; letter-spacing:-.075em; }
+  .hero-role { grid-area:role; font-size:clamp(.87rem,3.65vw,1.24rem); letter-spacing:-.025em; }
+  .hero .lede { grid-area:intro; margin:.85rem 0 1.05rem; max-width:52ch; font-size:.94rem; line-height:1.52; }
+  .hero .button-row { grid-area:actions; gap:.55rem; }
+  .hero .button { flex:1; gap:.35rem; padding-inline:.38rem; font-size:.83rem; }
+  .profile { grid-area:portrait; align-self:center; justify-self:stretch; }
+  .photo-bg { padding:.3rem; }
+  .photo-bg img { aspect-ratio:4/5; object-position:50% 29%; }
+  .photo-index { display:none; }
+  figcaption { display:block; padding-top:.37rem; font-size:.55rem; line-height:1.45; letter-spacing:.015em; }
+  figcaption span { display:block; }
+  figcaption span + span { margin-top:.16rem; }
+  .section { padding-block:2.65rem; }
+  .section-head { gap:.15rem; margin-bottom:.8rem; }
+  .section-head .kicker { margin-bottom:.55rem; }
+  .filters { gap:.35rem; margin:.8rem 0; }
+  .filters button { padding-inline:.55rem; font-size:.76rem; }
+  .project-grid { gap:.7rem; }
+  .project { position:relative; }
+  .project-art { aspect-ratio:auto; width:4rem; height:3.25rem; position:absolute; right:.8rem; top:.85rem; border-radius:3px; }
+  .project-art span { display:none; }
+  .project-art svg { margin:0; width:92%; }
+  .project-art + .project-body h3, .project-art + .project-body .mono { max-width:calc(100% - 4.55rem); }
+  .project-body { padding:.92rem .85rem .75rem; }
+  .project-body h3 { margin:.3rem 0 .55rem; }
+  .project-body .mono { font-size:.65rem; letter-spacing:.055em; }
+  .project-body .text-link { min-height:2.75rem; display:inline-flex; align-items:center; margin-top:.13rem; }
+}
