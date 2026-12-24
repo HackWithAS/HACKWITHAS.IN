@@ -84,6 +84,8 @@ figcaption { display:flex; justify-content:space-between; column-gap:.75rem; fle
 .project-art svg { width:79%; max-height:90%; position:relative; margin-top:.8rem; }
 .project-art.assistant { background:#d8e1d1; color:#305335; }
 .project-art.hardware { background:#ece0bf; color:#614721; }
+.project-art.analytics { background:#d8e8df; color:#245846; }
+.project-art.security { background:#dbe4ef; color:#344d71; }
 .project-body { padding:1.15rem; display:flex; flex-direction:column; align-items:flex-start; flex:1; }
 .project-body h3 { margin:.36rem 0 .6rem; }
 .project-body p:not(.mono) { color:var(--muted); font-size:.91rem; }
