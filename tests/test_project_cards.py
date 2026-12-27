@@ -1,0 +1,83 @@
+"""Regression checks for the actual portfolio index.html project cards."""
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+INDEX = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / 'index.html'
+if len(sys.argv) > 1:
+    del sys.argv[1]
+
+class Portfolio(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.projects = {}
+        self.current = None
+        self.heading = False
+        self.heading_text = ''
+        self.ids = set()
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.add(attrs['id'])
+        if tag == 'article' and 'project' in attrs.get('class', '').split():
+            self.current = {'links': [], 'text': []}
+        if self.current is None:
+            return
+        if tag == 'h3':
+            self.heading = True
+            self.heading_text = ''
+        if tag == 'a':
+            self.current['links'].append(attrs)
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current['text'].append(data)
+        if self.heading:
+            self.heading_text += data
+    def handle_endtag(self, tag):
+        if tag == 'h3' and self.heading:
+            self.heading = False
+            self.current['title'] = self.heading_text.strip()
+        if tag == 'article' and self.current is not None:
+            self.projects[self.current['title']] = self.current
+            self.current = None
+
+class ProjectCardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = Portfolio()
+        cls.page.feed(INDEX.read_text(encoding='utf-8'))
+    def test_private_sources_offer_contact_instead_of_download(self):
+        for name in ('RetailPulse', 'SentinelLog Lab'):
+            with self.subTest(name=name):
+                card = self.page.projects[name]
+                self.assertEqual(len(card['links']), 1)
+                self.assertEqual(card['links'][0]['href'], '#contact')
+                self.assertIn('private', card['links'][0]['aria-label'].lower())
+                self.assertNotIn('target', card['links'][0])
+                self.assertIn('Private repository', ''.join(card['text']))
+                self.assertIn('contact', self.page.ids)
+    def test_public_project_links_are_preserved(self):
+        expected = {
+            'PS Construction': 'https://psconstructiongurugram.vercel.app/',
+            '31AI': 'https://31ai.vercel.app/',
+            'RPM Monitoring System': 'https://github.com/HackWithAS/RPM-IIOT-4',
+            'CCFRA Automation System': 'https://github.com/HackWithAS/CCFRA-IIOT-3',
+            'Employee Payroll Management System': 'https://github.com/HackWithAS/EPMS-PYTHON',
+            'AI Research Travel Agent': 'https://github.com/HackWithAS/AI-Research-Travel-Agent',
+            'HackWithAS Portfolio': 'https://github.com/HackWithAS/HACKWITHAS.IN',
+        }
+        for name, url in expected.items():
+            with self.subTest(name=name):
+                attrs = self.page.projects[name]['links'][0]
+                self.assertEqual(attrs['href'], url)
+                self.assertIn('noopener', attrs.get('rel', ''))
+    def test_payroll_stack_matches_repository_readme(self):
+        content = ' '.join(self.page.projects['Employee Payroll Management System']['text'])
+        for term in ('Streamlit', 'MySQL', 'attendance', 'salary'):
+            self.assertIn(term, content)
+        self.assertNotIn('File I/O', content)
+        self.assertNotIn('command-line', content)
+
+if __name__ == '__main__':
+    unittest.main()
