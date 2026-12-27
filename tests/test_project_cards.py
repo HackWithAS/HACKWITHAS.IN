@@ -16,12 +16,13 @@ class Portfolio(HTMLParser):
         self.heading = False
         self.heading_text = ''
         self.ids = set()
+        self.titles = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         if tag == 'article' and 'project' in attrs.get('class', '').split():
-            self.current = {'links': [], 'text': []}
+            self.current = {'links': [], 'text': [], 'category': attrs.get('data-category')}
         if self.current is None:
             return
         if tag == 'h3':
@@ -39,6 +40,7 @@ class Portfolio(HTMLParser):
             self.heading = False
             self.current['title'] = self.heading_text.strip()
         if tag == 'article' and self.current is not None:
+            self.titles.append(self.current['title'])
             self.projects[self.current['title']] = self.current
             self.current = None
 
@@ -78,6 +80,19 @@ class ProjectCardTests(unittest.TestCase):
             self.assertIn(term, content)
         self.assertNotIn('File I/O', content)
         self.assertNotIn('command-line', content)
+
+    def test_cunnact_card_offers_web_app_in_web_filter(self):
+        self.assertEqual(self.page.titles.count('CUNNACT'), 1)
+        card = self.page.projects['CUNNACT']
+        self.assertEqual(card['category'], 'web')
+        self.assertEqual(len(card['links']), 1)
+        attrs = card['links'][0]
+        self.assertEqual(attrs['href'], 'https://cunnact.vercel.app/')
+        self.assertIn('noopener', attrs.get('rel', '').split())
+        self.assertIn('web app', attrs['aria-label'].lower())
+        content = ' '.join(card['text'])
+        for term in ('Android app', 'HTML', 'CSS', 'JavaScript', 'Firebase', 'Capacitor'):
+            self.assertIn(term, content)
 
 if __name__ == '__main__':
     unittest.main()
