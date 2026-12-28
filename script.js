@@ -42,10 +42,20 @@ filterBar.addEventListener('click', event => {
 });
 
 const form = document.querySelector('#contact-form');
-form.hidden = false;
-form.addEventListener('input', event => event.target.setCustomValidity(''));
+const draftRecovery = document.querySelector('#draft-recovery');
+const draftLink = document.querySelector('#draft-link');
+function clearDraftRecovery() {
+  if (draftRecovery) draftRecovery.hidden = true;
+  if (draftLink) draftLink.removeAttribute('href');
+}
+form.addEventListener('input', event => {
+  if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+  clearDraftRecovery();
+});
+form.addEventListener('reset', clearDraftRecovery);
 form.addEventListener('submit', event => {
   event.preventDefault();
+  clearDraftRecovery();
   const values = new FormData(form);
   const fields = ['name', 'email', 'message'];
   const [name, email, message] = fields.map(field => String(values.get(field)).trim());
@@ -57,5 +67,12 @@ form.addEventListener('submit', event => {
   }
   const url = new URL(document.querySelector('#whatsapp').href);
   url.searchParams.set('text', 'Hi Ayush!\n\nName: ' + name + '\nEmail: ' + email + '\n\n' + message);
-  window.open(url.href, '_blank', 'noopener,noreferrer');
+  // A browser may block the new tab and noopener deliberately returns null,
+  // so always offer the same draft as an explicit, non-popup navigation.
+  if (draftRecovery && draftLink) {
+    draftLink.href = url.href;
+    draftRecovery.hidden = false;
+  }
+  try { window.open(url.href, '_blank', 'noopener,noreferrer'); } catch { /* The recovery link remains usable. */ }
 });
+form.hidden = false;
