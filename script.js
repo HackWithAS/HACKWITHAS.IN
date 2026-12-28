@@ -8,10 +8,19 @@ function showTheme(value) {
 }
 let savedTheme;
 try { savedTheme = localStorage.getItem('hackwithas-theme'); } catch { /* Keep site usable when storage is blocked. */ }
-showTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (mode.matches ? 'dark' : 'light'));
+let themePreference = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : null;
+function followSystemTheme() {
+  if (themePreference === null) showTheme(mode.matches ? 'dark' : 'light');
+}
+if (themePreference !== null) showTheme(themePreference);
+else followSystemTheme();
+// With no explicit choice, keep following device appearance while the page is open.
+if (typeof mode.addEventListener === 'function') mode.addEventListener('change', followSystemTheme);
+else if (typeof mode.addListener === 'function') mode.addListener(followSystemTheme);
 theme.hidden = false;
 theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  themePreference = next;
   showTheme(next);
   try { localStorage.setItem('hackwithas-theme', next); } catch { /* Session-only preference. */ }
 });
