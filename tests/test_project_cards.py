@@ -51,7 +51,7 @@ class ProjectCardTests(unittest.TestCase):
         cls.page = Portfolio()
         cls.page.feed(INDEX.read_text(encoding='utf-8'))
     def test_private_sources_offer_contact_instead_of_download(self):
-        for name in ('RetailPulse', 'SentinelLog Lab'):
+        for name in ('RetailPulse', 'SentinelLog Lab', 'SENTRIX AI', 'PSC Biller'):
             with self.subTest(name=name):
                 card = self.page.projects[name]
                 self.assertEqual(len(card['links']), 1)
@@ -103,6 +103,24 @@ class ProjectCardTests(unittest.TestCase):
         construction = ' '.join(self.page.projects['PS Construction']['text'])
         self.assertIn('staged labour portal', construction)
         self.assertIn('not yet live', construction)
+
+    def test_new_private_projects_are_distinguished_from_live_products(self):
+        expected = {
+            'SENTRIX AI': ('security', ('Offline-first', 'local rules', 'fictional examples',
+                                       'not a verified fraud or malware detector')),
+            'PSC Biller': ('software', ('Offline Android', 'measurement bills', 'SQLite',
+                                       'PDF output', 'device migration', 'release testing remain pending')),
+        }
+        for title, (category, terms) in expected.items():
+            with self.subTest(project=title):
+                self.assertEqual(self.page.titles.count(title), 1)
+                card = self.page.projects[title]
+                self.assertEqual(card['category'], category)
+                for term in terms:
+                    self.assertIn(term, ' '.join(card['text']))
+                self.assertEqual([link['href'] for link in card['links']], ['#contact'])
+        self.assertEqual(len(self.page.titles), 14)
+        self.assertEqual(len(self.page.titles), len(set(self.page.titles)))
 
     def test_payroll_stack_matches_repository_readme(self):
         content = ' '.join(self.page.projects['Employee Payroll Management System']['text'])

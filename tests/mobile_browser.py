@@ -55,11 +55,13 @@ def measure(page, width):
         ("ai", {"31AI", "Rain Prediction Model", "AI Research Travel Agent"}),
         ("analytics", {"RetailPulse", "Credit Card Fraud Risk Analysis"}),
         ("iot", {"Smart Street Light"}),
+        ("security", {"SentinelLog Lab", "SENTRIX AI"}),
+        ("software", {"Employee Payroll Management System", "PSC Biller"}),
     ):
         page.locator(f'[data-filter="{category}"]').click()
         assert set(page.locator(".project:visible h3").all_inner_texts()) == expected
     page.locator('[data-filter="all"]').click()
-    assert page.locator(".project:visible").count() == 12
+    assert page.locator(".project:visible").count() == 14
 
 
 if __name__ == "__main__":
