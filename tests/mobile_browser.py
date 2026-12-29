@@ -51,6 +51,7 @@ def measure(page, width):
     card = page.locator(".project").filter(has=page.get_by_role("heading", name="CUNNACT", exact=True))
     assert card.count() == 1 and card.is_visible()
     assert page.locator(".project:visible").count() == 4
+    assert page.locator('[data-filter="software"]').inner_text() == 'Software'
     for category, expected in (
         ("ai", {"31AI", "Rain Prediction Model", "AI Research Travel Agent"}),
         ("analytics", {"RetailPulse", "Credit Card Fraud Risk Analysis"}),

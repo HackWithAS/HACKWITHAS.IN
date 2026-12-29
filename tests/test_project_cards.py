@@ -18,8 +18,13 @@ class Portfolio(HTMLParser):
         self.heading_text = ''
         self.ids = set()
         self.titles = []
+        self.filter_labels = {}
+        self.filter_key = None
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'button' and 'data-filter' in attrs:
+            self.filter_key = attrs['data-filter']
+            self.filter_labels[self.filter_key] = ''
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         if tag == 'article' and 'project' in attrs.get('class', '').split():
@@ -32,11 +37,15 @@ class Portfolio(HTMLParser):
         if tag == 'a':
             self.current['links'].append(attrs)
     def handle_data(self, data):
+        if self.filter_key is not None:
+            self.filter_labels[self.filter_key] += data
         if self.current is not None:
             self.current['text'].append(data)
         if self.heading:
             self.heading_text += data
     def handle_endtag(self, tag):
+        if tag == 'button':
+            self.filter_key = None
         if tag == 'h3' and self.heading:
             self.heading = False
             self.current['title'] = self.heading_text.strip()
@@ -121,6 +130,13 @@ class ProjectCardTests(unittest.TestCase):
                 self.assertEqual([link['href'] for link in card['links']], ['#contact'])
         self.assertEqual(len(self.page.titles), 14)
         self.assertEqual(len(self.page.titles), len(set(self.page.titles)))
+
+    def test_software_filter_label_covers_python_and_android(self):
+        self.assertEqual(self.page.filter_labels['software'].strip(), 'Software')
+        self.assertEqual(
+            {name for name, card in self.page.projects.items() if card['category'] == 'software'},
+            {'Employee Payroll Management System', 'PSC Biller'},
+        )
 
     def test_payroll_stack_matches_repository_readme(self):
         content = ' '.join(self.page.projects['Employee Payroll Management System']['text'])
