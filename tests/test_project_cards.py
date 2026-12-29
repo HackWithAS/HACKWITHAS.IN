@@ -178,5 +178,41 @@ class CodingProfileTests(unittest.TestCase):
             self.assertNotIn('stackoverflow.com', url or '')
 
 
+class ResumeLinkTests(unittest.TestCase):
+    def test_resume_requests_do_not_link_to_an_unapproved_file(self):
+        class ResumeLinks(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+                self.active = None
+                self.ids = set()
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if attrs.get('id'):
+                    self.ids.add(attrs['id'])
+                if tag == 'a':
+                    self.active = [attrs, '']
+            def handle_data(self, data):
+                if self.active is not None:
+                    self.active[1] += data
+            def handle_endtag(self, tag):
+                if tag == 'a' and self.active is not None:
+                    self.links.append(self.active)
+                    self.active = None
+        page = ResumeLinks()
+        html = INDEX.read_text(encoding='utf-8')
+        page.feed(html)
+        resume_links = [(attrs, label) for attrs, label in page.links if 'résumé' in label.lower()]
+        self.assertEqual(len(resume_links), 2)
+        self.assertIn('contact', page.ids)
+        for attrs, label in resume_links:
+            with self.subTest(label=label):
+                self.assertEqual(attrs['href'], '#contact')
+                self.assertNotIn('target', attrs)
+                self.assertIn('request', (attrs.get('aria-label', '') + label).lower())
+        self.assertTrue(all('drive.google.com/file/' not in attrs.get('href', '') for attrs, _ in resume_links))
+        self.assertIn('email me to request my current résumé', html)
+
+
 if __name__ == '__main__':
     unittest.main()

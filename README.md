@@ -25,6 +25,8 @@ The theme follows device appearance until the visitor chooses light or dark.
 
 ## Project and contact content
 
+- Résumé links lead to the contact section until a current file has been reviewed and approved; no unapproved résumé is offered for download.
+
 - Public project source links and live demos are maintained in [index.html](index.html). Private sources use a contact link rather than implying a publicly accessible download. Project categories drive the filter buttons; the complete list remains visible without JavaScript.
 - Review the sitemap and page metadata when adding public project links. A link card is not evidence of a production release or an external site's current availability.
 - Use fictional details in the contact form while testing. Opening the draft hands the entered text to WhatsApp; the portfolio itself does not store or submit the message. Do not send test messages to the owner.
