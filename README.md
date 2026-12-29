@@ -7,10 +7,12 @@ Personal portfolio for Ayush Sharma. The website is built with semantic HTML, CS
 - **Design and responsive styles:** `style.css`
 - **Theme preference, project filters, and WhatsApp drafts:** `script.js`
 
-To preview locally from this directory:
+## Local preview
+
+To preview locally, use Python 3 from the repository directory (the page needs no build step):
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then open http://localhost:8000/. Projects, contact links, and navigation remain
@@ -19,6 +21,12 @@ provides a direct recovery link if a browser blocks the new tab. The link is
 cleared on edit or reset; the website does not send or persist the message.
 The theme follows device appearance until the visitor chooses light or dark.
 
+## Project and contact content
+
+- Public project source links and live demos are maintained in [index.html](index.html). Private sources use a contact link rather than implying a publicly accessible download. Project categories drive the filter buttons; the complete list remains visible without JavaScript.
+- Review the sitemap and page metadata when adding public project links. A link card is not evidence of a production release or an external site's current availability.
+- Use fictional details in the contact form while testing. Opening the draft hands the entered text to WhatsApp; the portfolio itself does not store or submit the message. Do not send test messages to the owner.
+
 ## Offline regressions
 
 ```sh
@@ -26,6 +34,13 @@ python3 tests/test_project_cards.py
 node --test tests/test_interactions.cjs
 ```
 
-The JavaScript tests use synthetic DOM and navigation fixtures: they never open
-WhatsApp or transmit a message. For optional real-browser layout checks, see
-`tests/mobile_browser.py`.
+The [Python project-card checks](tests/test_project_cards.py) validate links, project metadata and private-source contact behavior. The [JavaScript tests](tests/test_interactions.cjs) use synthetic DOM and navigation fixtures: they never open WhatsApp or transmit a message.
+
+For the optional [browser layout checks](tests/mobile_browser.py), install Python Playwright and point `CHROME` at a local Chromium executable:
+
+```sh
+python3 -m pip install playwright
+CHROME=/path/to/chromium python3 tests/mobile_browser.py
+```
+
+These checks block external HTTP/HTTPS requests and exercise 320, 360, 390, 414, 620 and 1024px layouts and the project filter. A passing offline check does not verify deployed metadata, search ranking or behavior on physical devices.
