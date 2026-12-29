@@ -64,8 +64,8 @@ class ProjectCardTests(unittest.TestCase):
         expected = {
             'PS Construction': 'https://psconstructiongurugram.vercel.app/',
             '31AI': 'https://31ai.vercel.app/',
-            'RPM Monitoring System': 'https://github.com/HackWithAS/RPM-IIOT-4',
-            'CCFRA Automation System': 'https://github.com/HackWithAS/CCFRA-IIOT-3',
+            'Rain Prediction Model': 'https://github.com/HackWithAS/RPM-IIOT-4',
+            'Credit Card Fraud Risk Analysis': 'https://github.com/HackWithAS/CCFRA-IIOT-3',
             'Employee Payroll Management System': 'https://github.com/HackWithAS/EPMS-PYTHON',
             'AI Research Travel Agent': 'https://github.com/HackWithAS/AI-Research-Travel-Agent',
             'HackWithAS Portfolio': 'https://github.com/HackWithAS/HACKWITHAS.IN',
@@ -75,6 +75,35 @@ class ProjectCardTests(unittest.TestCase):
                 attrs = self.page.projects[name]['links'][0]
                 self.assertEqual(attrs['href'], url)
                 self.assertIn('noopener', attrs.get('rel', ''))
+    def test_project_cards_match_public_source_and_prototype_scope(self):
+        # Compare the user-visible card, not the repository's ambiguous name.
+        # RPM main: app.py predicts rainfall; CCFRA 3rd-Sem: dashboard.pbix
+        # and README identify credit-card fraud analysis; Travel Agent main:
+        # the actual notebook invokes Pdf2Parquet, not itinerary generation.
+        cards = self.page.projects.values()
+        expected = (
+            ('https://github.com/HackWithAS/RPM-IIOT-4', 'Rain Prediction Model', 'ai',
+             ('rainfall', 'Flask', 'scikit-learn'), ('rotational speed', 'Arduino')),
+            ('https://github.com/HackWithAS/CCFRA-IIOT-3', 'Credit Card Fraud Risk Analysis', 'analytics',
+             ('fraud', 'Power BI', 'DAX'), ('industrial process control', 'Sensors')),
+            ('https://github.com/HackWithAS/AI-Research-Travel-Agent', 'AI Research Travel Agent', 'ai',
+             ('PDF-to-Parquet', 'Data Prep Kit', 'not a deployed research agent'), ('itinerary planning',)),
+        )
+        for url, title, category, included, excluded in expected:
+            with self.subTest(url=url):
+                card, = [card for card in cards if any(link.get('href') == url for link in card['links'])]
+                content = ' '.join(card['text'])
+                self.assertEqual(card['title'], title)
+                self.assertEqual(card['category'], category)
+                for term in included:
+                    self.assertIn(term, content)
+                for term in excluded:
+                    self.assertNotIn(term, content)
+                self.assertIn(title, card['links'][0]['aria-label'])
+        construction = ' '.join(self.page.projects['PS Construction']['text'])
+        self.assertIn('staged labour portal', construction)
+        self.assertIn('not yet live', construction)
+
     def test_payroll_stack_matches_repository_readme(self):
         content = ' '.join(self.page.projects['Employee Payroll Management System']['text'])
         for term in ('Streamlit', 'MySQL', 'attendance', 'salary'):
