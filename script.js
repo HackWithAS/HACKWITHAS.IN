@@ -52,19 +52,37 @@ form.addEventListener('input', event => {
   if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
   clearDraftRecovery();
 });
-form.addEventListener('reset', clearDraftRecovery);
+form.addEventListener('reset', () => {
+  // Resetting a form doesn't reset the browser's custom validation errors.
+  for (const field of ['name', 'email', 'message']) {
+    const input = form.elements[field];
+    if (input && typeof input.setCustomValidity === 'function') input.setCustomValidity('');
+  }
+  clearDraftRecovery();
+});
+// Back/forward cache can restore a temporary URL containing a prior message.
+window.addEventListener('pageshow', event => {
+  if (event.persisted) clearDraftRecovery();
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   clearDraftRecovery();
   const values = new FormData(form);
   const fields = ['name', 'email', 'message'];
-  const [name, email, message] = fields.map(field => String(values.get(field)).trim());
-  const missing = [name, email, message].findIndex(value => !value);
-  if (missing !== -1) {
-    form.elements[fields[missing]].setCustomValidity('Please complete this field.');
+  const limits = [100, 254, 1500];
+  const inputs = fields.map(field => values.get(field));
+  const normalized = inputs.map(value => typeof value === 'string' ? value.trim() : '');
+  // Missing or stale form fields must not become the string "null" in a draft.
+  const invalid = normalized.findIndex((value, index) => !value || inputs[index].length > limits[index]);
+  if (invalid !== -1) {
+    const input = form.elements[fields[invalid]];
+    if (input && typeof input.setCustomValidity === 'function') {
+      input.setCustomValidity(normalized[invalid] ? 'This field is too long.' : 'Please complete this field.');
+    }
     form.reportValidity();
     return;
   }
+  const [name, email, message] = normalized;
   const url = new URL(document.querySelector('#whatsapp').href);
   url.searchParams.set('text', 'Hi Ayush!\n\nName: ' + name + '\nEmail: ' + email + '\n\n' + message);
   // A browser may block the new tab and noopener deliberately returns null,

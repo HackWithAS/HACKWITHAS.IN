@@ -26,6 +26,7 @@ function element(options = {}) {
 
 function mount(options = {}) {
   const storageWrites = [];
+  const pageEvents = new Map();
   const opens = [];
   const systemListeners = [];
   const htmlElement = { dataset: {} };
@@ -83,6 +84,7 @@ function mount(options = {}) {
     FormData: class { constructor(form) { this.data = form.data; } get(key) { return this.data[key] ?? null; } },
     URL,
     window: {
+      addEventListener(type, listener) { pageEvents.set(type, listener); },
       open(...args) {
         opens.push(args);
         if (options.blockPopup === 'throw') throw Error('navigation blocked');
@@ -97,6 +99,7 @@ function mount(options = {}) {
       systemListeners.forEach(listener => listener({ matches: dark }));
     },
     pickTheme() { theme.fire('click'); },
+    restorePage(persisted) { pageEvents.get('pageshow')?.({ persisted }); },
     submit(data) {
       form.data = data;
       let prevented = false;
@@ -211,4 +214,40 @@ test('new script remains usable if cached older HTML lacks recovery elements', (
 test('fallback markup has a hidden live-region message and no prefilled URL', () => {
   assert.ok(/<div role="status">\s*<p id="draft-recovery" hidden>/.test(html), "hidden recovery must sit in an existing status region");
   assert.ok(/<a id="draft-link" rel="noreferrer">open the draft in this tab<\/a>/.test(html), "draft link must have no URL until submission");
+});
+
+test('missing or nontext values and oversized fields never become a WhatsApp draft', () => {
+  const data = { name: 'Example', email: 'sample@example.invalid', message: 'Test' };
+  for (const invalid of [
+    { ...data, name: null }, { ...data, email: undefined }, { ...data, message: {} },
+    { ...data, name: 'a'.repeat(101) }, { ...data, email: 'a'.repeat(255) }, { ...data, message: 'a'.repeat(1501) },
+  ]) {
+    const page = mount();
+    page.submit(invalid);
+    assert.equal(page.opens.length, 0);
+    assert.equal(page.form.reports, 1);
+    assert.equal(page.recovery.hidden, true);
+    assert.equal(page.draft.href, undefined);
+  }
+  const page = mount();
+  page.submit({ ...data, name: 'a'.repeat(100), message: 'a'.repeat(1500) });
+  assert.equal(page.opens.length, 1);
+});
+
+test('reset clears custom validation errors from each field', () => {
+  const page = mount();
+  for (const field of Object.values(page.form.elements)) field.setCustomValidity('Previous error');
+  page.form.fire('reset');
+  assert.ok(Object.values(page.form.elements).every(field => field.customValidity === ''));
+});
+
+test('back-forward cache restore hides the old personal draft URL', () => {
+  const page = mount();
+  page.submit({ name: 'Example', email: 'sample@example.invalid', message: 'Test' });
+  page.restorePage(false);
+  assert.equal(page.recovery.hidden, false);
+  page.restorePage(true);
+  assert.equal(page.recovery.hidden, true);
+  assert.equal(page.draft.href, undefined);
+  assert.equal(page.opens.length, 1);
 });

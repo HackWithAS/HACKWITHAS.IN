@@ -18,7 +18,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Then open http://localhost:8000/. Projects, contact links, and navigation remain
 accessible without JavaScript. The contact form opens a draft in WhatsApp and
 provides a direct recovery link if a browser blocks the new tab. The link is
-cleared on edit or reset; the website does not send or persist the message.
+cleared on edit, reset or restoration from the browser's back-forward cache;
+the website does not send or persist the message. Missing or oversized form
+values are rejected before a draft is created.
 The theme follows device appearance until the visitor chooses light or dark.
 
 ## Project and contact content
