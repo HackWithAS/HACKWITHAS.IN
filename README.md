@@ -31,10 +31,11 @@ The theme follows device appearance until the visitor chooses light or dark.
 
 ```sh
 python3 tests/test_project_cards.py
+python3 tests/test_control_contrast.py
 node --test tests/test_interactions.cjs
 ```
 
-The [Python project-card checks](tests/test_project_cards.py) validate links, project metadata and private-source contact behavior. The [JavaScript tests](tests/test_interactions.cjs) use synthetic DOM and navigation fixtures: they never open WhatsApp or transmit a message.
+The [Python project-card checks](tests/test_project_cards.py) validate links, project metadata and private-source contact behavior. The [control contrast checks](tests/test_control_contrast.py) validate interactive border colors against the surrounding CSS background, including the no-JavaScript dark preset. These are static color calculations, not a complete visual accessibility audit. The [JavaScript tests](tests/test_interactions.cjs) use synthetic DOM and navigation fixtures: they never open WhatsApp or transmit a message.
 
 For the optional [browser layout checks](tests/mobile_browser.py), install Python Playwright and point `CHROME` at a local Chromium executable:
 
