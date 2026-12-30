@@ -128,8 +128,23 @@ class ProjectCardTests(unittest.TestCase):
                 for term in terms:
                     self.assertIn(term, ' '.join(card['text']))
                 self.assertEqual([link['href'] for link in card['links']], ['#contact'])
-        self.assertEqual(len(self.page.titles), 14)
+        self.assertEqual(len(self.page.titles), 15)
         self.assertEqual(len(self.page.titles), len(set(self.page.titles)))
+
+    def test_railsplit_public_planner_link_and_manual_scope(self):
+        self.assertEqual(self.page.titles.count('RailSplit'), 1)
+        card = self.page.projects['RailSplit']
+        self.assertEqual(card['category'], 'web')
+        self.assertEqual(len(card['links']), 1)
+        attrs = card['links'][0]
+        self.assertEqual(attrs['href'], 'https://railsplit-hackwithas.coyporpoise128.chatgpt.site')
+        self.assertEqual(attrs.get('target'), '_blank')
+        self.assertIn('noopener', attrs.get('rel', '').split())
+        self.assertIn('RailSplit planner', attrs.get('aria-label', ''))
+        content = ' '.join(card['text'])
+        for term in ('same train', 'manually checked seat availability', 'no live inventory',
+                     'ticket holds or booking'):
+            self.assertIn(term, content)
 
     def test_software_filter_label_covers_python_and_android(self):
         self.assertEqual(self.page.filter_labels['software'].strip(), 'Software')

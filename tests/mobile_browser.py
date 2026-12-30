@@ -50,7 +50,12 @@ def measure(page, width):
     page.locator('[data-filter="web"]').click()
     card = page.locator(".project").filter(has=page.get_by_role("heading", name="CUNNACT", exact=True))
     assert card.count() == 1 and card.is_visible()
-    assert page.locator(".project:visible").count() == 4
+    assert set(page.locator(".project:visible h3").all_inner_texts()) == {
+        "PS Construction", "CUNNACT", "RailSplit", "Restaurant Website", "HackWithAS Portfolio"
+    }
+    rail = page.locator(".project").filter(has=page.get_by_role("heading", name="RailSplit", exact=True))
+    assert rail.count() == 1 and rail.is_visible()
+    assert rail.get_by_role("link").get_attribute("href") == "https://railsplit-hackwithas.coyporpoise128.chatgpt.site"
     assert page.locator('[data-filter="software"]').inner_text() == 'Software'
     for category, expected in (
         ("ai", {"31AI", "Rain Prediction Model", "AI Research Travel Agent"}),
@@ -62,7 +67,7 @@ def measure(page, width):
         page.locator(f'[data-filter="{category}"]').click()
         assert set(page.locator(".project:visible h3").all_inner_texts()) == expected
     page.locator('[data-filter="all"]').click()
-    assert page.locator(".project:visible").count() == 14
+    assert page.locator(".project:visible").count() == 15
 
 
 if __name__ == "__main__":
