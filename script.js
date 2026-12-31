@@ -17,6 +17,19 @@ else followSystemTheme();
 // With no explicit choice, keep following device appearance while the page is open.
 if (typeof mode.addEventListener === 'function') mode.addEventListener('change', followSystemTheme);
 else if (typeof mode.addListener === 'function') mode.addListener(followSystemTheme);
+// Synchronize explicit choices between tabs, or follow the system again
+// if the stored preference is removed. Read current storage instead of a
+// queued event value, which may be stale after rapid changes.
+window.addEventListener('storage', event => {
+  if (event.key !== 'hackwithas-theme' && event.key !== null) return;
+  try {
+    if (event.storageArea !== localStorage) return;
+    const value = localStorage.getItem('hackwithas-theme');
+    themePreference = value === 'dark' || value === 'light' ? value : null;
+    if (themePreference !== null) showTheme(themePreference);
+    else followSystemTheme();
+  } catch { /* Keep the current session preference when storage is blocked. */ }
+});
 theme.hidden = false;
 theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';

@@ -64,6 +64,18 @@ function mount(options = {}) {
     '#draft-recovery': recovery,
     '#draft-link': draft,
   };
+  let stored = options.saved ?? null;
+  const storage = {
+    getItem() {
+      if (options.blockStorage) throw Error('storage blocked');
+      return stored;
+    },
+    setItem(key, value) {
+      if (options.blockStorage) throw Error('storage blocked');
+      stored = value;
+      storageWrites.push([key, value]);
+    },
+  };
   vm.runInNewContext(source, {
     document: {
       documentElement: htmlElement,
@@ -71,16 +83,7 @@ function mount(options = {}) {
       querySelectorAll: selector => selector === '.project' ? projects : [],
     },
     matchMedia: () => media,
-    localStorage: {
-      getItem() {
-        if (options.blockStorage) throw Error('storage blocked');
-        return options.saved ?? null;
-      },
-      setItem(key, value) {
-        if (options.blockStorage) throw Error('storage blocked');
-        storageWrites.push([key, value]);
-      },
-    },
+    localStorage: storage,
     FormData: class { constructor(form) { this.data = form.data; } get(key) { return this.data[key] ?? null; } },
     URL,
     window: {
@@ -99,6 +102,10 @@ function mount(options = {}) {
       systemListeners.forEach(listener => listener({ matches: dark }));
     },
     pickTheme() { theme.fire('click'); },
+    changeStorage(value, key = 'hackwithas-theme', local = true) {
+      if (local && (key === 'hackwithas-theme' || key === null)) stored = value;
+      pageEvents.get('storage')?.({ key, newValue: value, storageArea: local ? storage : {} });
+    },
     restorePage(persisted) { pageEvents.get('pageshow')?.({ persisted }); },
     submit(data) {
       form.data = data;
@@ -138,6 +145,30 @@ test('explicit theme remains stable through system changes', () => {
   page.switchSystem(false);
   expectTheme(page, 'dark');
   assert.deepEqual(page.storageWrites, [['hackwithas-theme', 'dark']]);
+});
+
+test('theme updates from other tabs and returns to the device after clearing', () => {
+  const page = mount({ dark: false });
+  page.changeStorage('dark');
+  expectTheme(page, 'dark');
+  page.switchSystem(false);
+  expectTheme(page, 'dark');
+  page.changeStorage(null);
+  expectTheme(page, 'light');
+  page.switchSystem(true);
+  expectTheme(page, 'dark');
+  page.changeStorage('light');
+  expectTheme(page, 'light');
+  page.changeStorage(null, null);
+  expectTheme(page, 'dark');
+  assert.deepEqual(page.storageWrites, []);
+});
+
+test('unrelated storage changes do not alter current theme', () => {
+  const page = mount({ saved: 'dark' });
+  page.changeStorage('light', 'unrelated');
+  page.changeStorage('light', 'hackwithas-theme', false);
+  expectTheme(page, 'dark');
 });
 
 test('blocked storage and legacy media listener preserve session choice', () => {

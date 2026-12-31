@@ -22,6 +22,8 @@ cleared on edit, reset or restoration from the browser's back-forward cache;
 the website does not send or persist the message. Missing or oversized form
 values are rejected before a draft is created.
 The theme follows device appearance until the visitor chooses light or dark.
+Open tabs synchronize changes to that saved preference, including returning
+to the device appearance when the preference is cleared.
 
 ## Project and contact content
 
