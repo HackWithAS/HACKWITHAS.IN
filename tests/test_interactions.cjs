@@ -282,3 +282,18 @@ test('back-forward cache restore hides the old personal draft URL', () => {
   assert.equal(page.draft.href, undefined);
   assert.equal(page.opens.length, 1);
 });
+
+test('fallback link refuses a silently replaced form draft before navigation', () => {
+  const page = mount();
+  const data={name:'Fictional sender',email:'sample@example.invalid',message:'first message'};
+  page.submit(data);
+  let prevented=false;
+  page.draft.fire('click',{preventDefault(){prevented=true}});
+  assert.equal(prevented,false,'exact matching draft remains usable');
+  page.form.data={...data,message:'replacement without input event'};
+  page.draft.fire('click',{preventDefault(){prevented=true}});
+  assert.equal(prevented,true);
+  assert.equal(page.recovery.hidden,true);
+  assert.equal(page.draft.href,undefined);
+  assert.equal(page.opens.length,1,'never automatically opens a replacement draft');
+});

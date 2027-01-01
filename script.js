@@ -57,10 +57,22 @@ filterBar.addEventListener('click', event => {
 const form = document.querySelector('#contact-form');
 const draftRecovery = document.querySelector('#draft-recovery');
 const draftLink = document.querySelector('#draft-link');
+const draftFields = ['name', 'email', 'message'];
+let draftSnapshot = null;
 function clearDraftRecovery() {
+  draftSnapshot = null;
   if (draftRecovery) draftRecovery.hidden = true;
   if (draftLink) draftLink.removeAttribute('href');
 }
+// Autofill or browser restoration can change fields without input events.
+// Do not open a fallback URL containing an older message in that case.
+draftLink?.addEventListener('click', event => {
+  const current = new FormData(form);
+  if (!draftSnapshot || draftFields.some((field, index) => current.get(field) !== draftSnapshot[index])) {
+    event.preventDefault();
+    clearDraftRecovery();
+  }
+});
 form.addEventListener('input', event => {
   if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
   clearDraftRecovery();
@@ -81,7 +93,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   clearDraftRecovery();
   const values = new FormData(form);
-  const fields = ['name', 'email', 'message'];
+  const fields = draftFields;
   const limits = [100, 254, 1500];
   const inputs = fields.map(field => values.get(field));
   const normalized = inputs.map(value => typeof value === 'string' ? value.trim() : '');
@@ -101,6 +113,7 @@ form.addEventListener('submit', event => {
   // A browser may block the new tab and noopener deliberately returns null,
   // so always offer the same draft as an explicit, non-popup navigation.
   if (draftRecovery && draftLink) {
+    draftSnapshot = inputs.slice();
     draftLink.href = url.href;
     draftRecovery.hidden = false;
   }
