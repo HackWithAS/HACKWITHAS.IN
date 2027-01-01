@@ -36,8 +36,7 @@ to the device appearance when the preference is cleared.
 ## Offline regressions
 
 ```sh
-python3 tests/test_project_cards.py
-python3 tests/test_control_contrast.py
+python3 -m unittest discover -s tests -p 'test_*.py'
 node --test tests/test_interactions.cjs
 ```
 

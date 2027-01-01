@@ -1,13 +1,12 @@
 """Regression checks for the actual portfolio index.html project cards."""
 import unittest
 import json
+import runpy
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
 
-INDEX = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / 'index.html'
-if len(sys.argv) > 1:
-    del sys.argv[1]
+INDEX = Path(__file__).resolve().parents[1] / 'index.html'
 
 class Portfolio(HTMLParser):
     def __init__(self):
@@ -263,5 +262,25 @@ class ResumeLinkTests(unittest.TestCase):
         self.assertIn('email me to request my current résumé', html)
 
 
+class DiscoveryCompatibilityTests(unittest.TestCase):
+    def test_import_keeps_runner_arguments_and_default_fixture(self):
+        original = sys.argv
+        for arguments in (['unittest', 'discover', '-s', 'tests'],
+                          ['runner', 'other.html', '-v']):
+            with self.subTest(arguments=arguments):
+                try:
+                    sys.argv = arguments.copy()
+                    imported = runpy.run_path(__file__)
+                    self.assertEqual(sys.argv, arguments)
+                    self.assertEqual(imported['INDEX'], Path(__file__).resolve().parents[1] / 'index.html')
+                finally:
+                    sys.argv = original
+
+
 if __name__ == '__main__':
+    # The optional legacy HTML fixture belongs only to direct script use.
+    # Importing this module under unittest discovery must not read or mutate
+    # the test runner's arguments. Leave unittest flags and test names alone.
+    if len(sys.argv) > 1 and not sys.argv[1].startswith('-') and Path(sys.argv[1]).suffix.lower() in {'.html', '.htm'}:
+        INDEX = Path(sys.argv.pop(1))
     unittest.main()
