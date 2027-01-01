@@ -9,6 +9,7 @@ function showTheme(value) {
 let savedTheme;
 try { savedTheme = localStorage.getItem('hackwithas-theme'); } catch { /* Keep site usable when storage is blocked. */ }
 let themePreference = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : null;
+let sessionOnlyChoice = false;
 function followSystemTheme() {
   if (themePreference === null) showTheme(mode.matches ? 'dark' : 'light');
 }
@@ -25,17 +26,28 @@ window.addEventListener('storage', event => {
   try {
     if (event.storageArea !== localStorage) return;
     const value = localStorage.getItem('hackwithas-theme');
-    themePreference = value === 'dark' || value === 'light' ? value : null;
-    if (themePreference !== null) showTheme(themePreference);
-    else followSystemTheme();
+    sessionOnlyChoice = false;
+    applyStoredTheme(value);
   } catch { /* Keep the current session preference when storage is blocked. */ }
 });
+function applyStoredTheme(value) {
+  themePreference = value === 'dark' || value === 'light' ? value : null;
+  if (themePreference !== null) showTheme(themePreference);
+  else followSystemTheme();
+}
+function resumeTheme() {
+  // A suspended tab may miss storage and media-query changes; retain an
+  // explicit local-only choice if saving it failed.
+  if (sessionOnlyChoice) return;
+  try { applyStoredTheme(localStorage.getItem('hackwithas-theme')); }
+  catch { followSystemTheme(); }
+}
 theme.hidden = false;
 theme.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   themePreference = next;
   showTheme(next);
-  try { localStorage.setItem('hackwithas-theme', next); } catch { /* Session-only preference. */ }
+  try { localStorage.setItem('hackwithas-theme', next); sessionOnlyChoice = false; } catch { sessionOnlyChoice = true; }
 });
 
 const filterBar = document.querySelector('#filters');
@@ -87,6 +99,7 @@ form.addEventListener('reset', () => {
 });
 // Back/forward cache can restore a temporary URL containing a prior message.
 window.addEventListener('pageshow', event => {
+  resumeTheme();
   if (event.persisted) clearDraftRecovery();
 });
 form.addEventListener('submit', event => {

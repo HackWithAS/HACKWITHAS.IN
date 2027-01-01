@@ -71,7 +71,7 @@ function mount(options = {}) {
       return stored;
     },
     setItem(key, value) {
-      if (options.blockStorage) throw Error('storage blocked');
+      if (options.blockStorage || options.blockWrite) throw Error('storage blocked');
       stored = value;
       storageWrites.push([key, value]);
     },
@@ -106,6 +106,8 @@ function mount(options = {}) {
       if (local && (key === 'hackwithas-theme' || key === null)) stored = value;
       pageEvents.get('storage')?.({ key, newValue: value, storageArea: local ? storage : {} });
     },
+    silentStorage(value) { stored=value; },
+    silentSystem(dark) { media.matches=dark; },
     restorePage(persisted) { pageEvents.get('pageshow')?.({ persisted }); },
     submit(data) {
       form.data = data;
@@ -296,4 +298,20 @@ test('fallback link refuses a silently replaced form draft before navigation', (
   assert.equal(page.recovery.hidden,true);
   assert.equal(page.draft.href,undefined);
   assert.equal(page.opens.length,1,'never automatically opens a replacement draft');
+});
+
+
+test('restored history reconciles theme with silently changed storage and system',()=>{
+  const page=mount({saved:'light'});
+  page.silentStorage('dark');page.restorePage(true);expectTheme(page,'dark');
+  page.silentStorage(null);page.silentSystem(false);page.restorePage(true);expectTheme(page,'light');
+  page.silentSystem(true);page.restorePage(true);expectTheme(page,'dark');
+  assert.deepEqual(page.storageWrites,[]);
+});
+test('history restore does not undo an explicit session-only choice after failed write',()=>{
+  const page=mount({saved:'light',blockWrite:true});
+  page.pickTheme();expectTheme(page,'dark');
+  page.restorePage(true);expectTheme(page,'dark');
+  page.changeStorage('light');expectTheme(page,'light');
+  assert.deepEqual(page.storageWrites,[]);
 });
